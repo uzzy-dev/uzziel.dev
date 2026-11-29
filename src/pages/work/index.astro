@@ -60,12 +60,17 @@ const filterProjects = projectEntries.map(({ data }) => ({ stack: data.stack, st
     </div>
 
     {buildingNow.length > 0 && (
-      <div class="mt-10 flex flex-wrap items-baseline gap-x-4 gap-y-2 border-t border-line pt-6" data-reveal data-reveal-delay="160">
-        <span class="meta-mono flex items-center gap-2 text-accent">
+      <details class="workbench group mt-10 border-t border-line pt-5" data-reveal data-reveal-delay="160">
+        <summary class="meta-mono flex cursor-pointer list-none items-center gap-2 text-accent [&::-webkit-details-marker]:hidden" data-cursor="hover">
           <span class="inline-block h-1.5 w-1.5 bg-gold" aria-hidden="true"></span>
           On the workbench · {buildingNow.length}
-        </span>
-        <ul class="flex flex-wrap items-baseline gap-x-2 gap-y-1.5 text-sm" aria-label="In-progress projects">
+          <span class="ml-auto inline-flex items-center gap-2 text-stone transition-colors group-hover:text-accent">
+            <span class="group-open:hidden">Show list</span>
+            <span class="hidden group-open:inline">Hide list</span>
+            <span aria-hidden="true" class="inline-block transition-transform duration-200 group-open:rotate-180">↓</span>
+          </span>
+        </summary>
+        <ul class="mt-5 flex flex-wrap items-baseline gap-x-2 gap-y-1.5 text-sm" aria-label="In-progress projects">
           {buildingNow.map((entry, i) => (
             <li class="inline-flex items-baseline gap-2">
               <a
@@ -81,7 +86,7 @@ const filterProjects = projectEntries.map(({ data }) => ({ stack: data.stack, st
             </li>
           ))}
         </ul>
-      </div>
+      </details>
     )}
 
     <div class="mt-10 border-t border-line pt-6 md:mt-12">
