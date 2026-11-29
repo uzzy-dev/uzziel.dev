@@ -32,10 +32,11 @@ const aspects: Array<'wide' | 'tall'> = ['wide', 'tall', 'tall', 'wide', 'wide',
 ---
 
 {variant === 'editorial' ? (
-  <div id={id} data-work-grid class="grid grid-cols-1 gap-6 md:grid-cols-12 md:gap-8">
+  <div id={id} data-work-grid class="grid grid-cols-2 gap-x-3 gap-y-8 md:grid-cols-12 md:gap-8">
     {entries.map((e, i) => (
       <div class={`h-full ${spans[i % spans.length]}`}>
         <WorkCard
+          compact
           slug={e.slug}
           title={e.data.title}
           role={e.data.role}

@@ -13,7 +13,7 @@ interface Props {
   highlight?: boolean;
   index?: number;
   aspect?: 'wide' | 'tall';
-  /** Catalog grids: a dense two-up card below md (covers stay big, text drops to title, role and year). */
+  /** Dense two-up card below md (covers stay big, text drops to title, role and year); md and up is unchanged. */
   compact?: boolean;
 }
 
@@ -33,7 +33,8 @@ const statusLabel: Record<Props['status'], string> = {
   archived: 'Archived',
 };
 
-const aspectClass = compact ? 'aspect-[4/3] md:aspect-[16/10]' : aspect === 'tall' ? 'aspect-[4/3]' : 'aspect-[16/10]';
+const mdAspect = aspect === 'tall' ? 'aspect-[4/3]' : 'aspect-[16/10]';
+const aspectClass = compact ? `aspect-[4/3] ${aspect === 'tall' ? 'md:aspect-[4/3]' : 'md:aspect-[16/10]'}` : mdAspect;
 // SVG covers are left-aligned typography; anchoring left keeps the title whole when cropped.
 const coverPosition = cover.endsWith('.svg') ? 'object-left' : 'object-center';
 const visibleStack = stack.slice(0, 3);
