@@ -156,7 +156,12 @@ export default function WorkFilter({ gridId = 'work-grid', projects }: { gridId?
 
   return (
     <div>
-      <div className="flex flex-wrap gap-2" role="group" aria-label="Filter projects">
+      {/* Phones: one swipeable row (edge-to-edge, fading at the right) instead of a three-row wrap. */}
+      <div
+        className="-mx-5 flex scroll-px-5 snap-x gap-2 overflow-x-auto pb-1 pl-5 pr-10 [-ms-overflow-style:none] [mask-image:linear-gradient(to_right,#000_calc(100%-2.5rem),transparent)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mx-0 md:flex-wrap md:overflow-visible md:px-0 md:pb-0 md:[mask-image:none]"
+        role="group"
+        aria-label="Filter projects"
+      >
         {chips.map((chip) => {
           const isActive = active === chip.key;
           return (
@@ -164,12 +169,15 @@ export default function WorkFilter({ gridId = 'work-grid', projects }: { gridId?
               key={chip.key}
               type="button"
               data-cursor="hover"
-              onClick={() => setActive(chip.key)}
+              onClick={(event) => {
+                setActive(chip.key);
+                event.currentTarget.scrollIntoView({ inline: 'center', block: 'nearest', behavior: reduced ? 'auto' : 'smooth' });
+              }}
               aria-pressed={isActive}
               aria-controls={gridId}
               aria-label={`${chip.label}: ${chip.count} ${chip.count === 1 ? 'project' : 'projects'}`}
               className={
-                'relative isolate min-h-11 rounded-[2px] border px-4 py-2 font-mono text-[11px] font-medium uppercase tracking-[0.13em] transition-colors ' +
+                'relative isolate min-h-11 flex-none snap-start whitespace-nowrap rounded-[2px] border px-4 py-2 font-mono text-[11px] font-medium uppercase tracking-[0.13em] transition-colors ' +
                 (isActive
                   ? 'border-ink text-cream dark:border-gold dark:text-ink'
                   : 'border-line-strong text-stone hover:border-narra hover:text-narra dark:hover:border-gold dark:hover:text-gold')

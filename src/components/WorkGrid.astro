@@ -54,9 +54,10 @@ const aspects: Array<'wide' | 'tall'> = ['wide', 'tall', 'tall', 'wide', 'wide',
     ))}
   </div>
 ) : (
-  <div id={id} data-work-grid class="grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-7 xl:grid-cols-3">
+  <div id={id} data-work-grid class="grid grid-cols-2 gap-x-3 gap-y-8 md:grid-cols-2 md:gap-6 md:gap-x-7 xl:grid-cols-3">
     {entries.map((e, i) => (
       <WorkCard
+        compact
         slug={e.slug}
         title={e.data.title}
         role={e.data.role}

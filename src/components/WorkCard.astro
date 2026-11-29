@@ -13,9 +13,11 @@ interface Props {
   highlight?: boolean;
   index?: number;
   aspect?: 'wide' | 'tall';
+  /** Catalog grids: a dense two-up card below md (covers stay big, text drops to title, role and year). */
+  compact?: boolean;
 }
 
-const { slug, title, role, year, status, summary, stack, cover, logo, playStoreUrl, highlight = false, index = 0, aspect = 'wide' } = Astro.props;
+const { slug, title, role, year, status, summary, stack, cover, logo, playStoreUrl, highlight = false, index = 0, aspect = 'wide', compact = false } = Astro.props;
 
 const dotClasses: Record<Props['status'], string> = {
   live: 'bg-[#9ec87f] text-[#9ec87f] status-dot-live rounded-full',
@@ -31,7 +33,7 @@ const statusLabel: Record<Props['status'], string> = {
   archived: 'Archived',
 };
 
-const aspectClass = aspect === 'tall' ? 'aspect-[4/3]' : 'aspect-[16/10]';
+const aspectClass = compact ? 'aspect-[4/3] md:aspect-[16/10]' : aspect === 'tall' ? 'aspect-[4/3]' : 'aspect-[16/10]';
 // SVG covers are left-aligned typography; anchoring left keeps the title whole when cropped.
 const coverPosition = cover.endsWith('.svg') ? 'object-left' : 'object-center';
 const visibleStack = stack.slice(0, 3);
@@ -69,30 +71,30 @@ const stackLine = visibleStack.join(' · ') + (remainingStack > 0 ? ` +${remaini
         aria-hidden="true"
       ></div>
 
-      <span class="absolute left-4 top-4 z-10 inline-flex items-center gap-1.5 bg-ink/80 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-cream backdrop-blur-sm">
+      <span class={`absolute z-10 inline-flex items-center bg-ink/80 font-mono uppercase text-cream backdrop-blur-sm ${compact ? 'left-2 top-2 gap-1 px-1.5 py-0.5 text-[9px] tracking-[0.08em] md:left-4 md:top-4 md:gap-1.5 md:px-2.5 md:py-1 md:text-[10px] md:tracking-[0.12em]' : 'left-4 top-4 gap-1.5 px-2.5 py-1 text-[10px] tracking-[0.12em]'}`}>
         <span class={`h-1.5 w-1.5 ${dotClasses[status]}`} aria-hidden="true"></span>
         {statusLabel[status]}
       </span>
 
       {highlight ? (
-        <span class="absolute right-4 top-4 z-10 bg-gold px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-ink shadow-sm">
-          Highlight
+        <span class={`absolute z-10 bg-gold font-mono font-semibold uppercase text-ink shadow-sm ${compact ? 'right-2 top-2 px-1.5 py-0.5 text-[9px] tracking-[0.08em] md:right-4 md:top-4 md:px-2.5 md:py-1 md:text-[10px] md:tracking-[0.12em]' : 'right-4 top-4 px-2.5 py-1 text-[10px] tracking-[0.12em]'}`}>
+          {compact ? (<><span class="md:hidden" aria-hidden="true">★</span><span class="max-md:sr-only">Highlight</span></>) : 'Highlight'}
         </span>
       ) : playStoreUrl && (
-        <span class="absolute right-4 top-4 z-10 inline-flex items-center gap-1.5 bg-leaf px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-cream shadow-sm">
+        <span class={`absolute z-10 inline-flex items-center bg-leaf font-mono font-semibold uppercase text-cream shadow-sm ${compact ? 'right-2 top-2 gap-1.5 px-1.5 py-0.5 text-[9px] tracking-[0.08em] md:right-4 md:top-4 md:px-2.5 md:py-1 md:text-[10px] md:tracking-[0.12em]' : 'right-4 top-4 gap-1.5 px-2.5 py-1 text-[10px] tracking-[0.12em]'}`}>
           <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M4 2.5v19l16-9.5-16-9.5z" />
           </svg>
-          Google Play
+          <span class={compact ? 'max-md:sr-only' : ''}>Google Play</span>
         </span>
       )}
 
-      <span class="work-index-num absolute bottom-2 right-4 z-10 font-display text-3xl text-cream/90 mix-blend-difference" aria-hidden="true">
+      <span class={`work-index-num absolute z-10 font-display text-cream/90 mix-blend-difference ${compact ? 'bottom-1 right-2 text-xl md:bottom-2 md:right-4 md:text-3xl' : 'bottom-2 right-4 text-3xl'}`} aria-hidden="true">
         {String(index + 1).padStart(2, '0')}
       </span>
     </div>
 
-    <div class="relative flex flex-1 flex-col border-b border-line py-5 transition-colors duration-300 group-hover:border-gold/60 md:py-6">
+    <div class={`relative flex flex-1 flex-col border-b border-line transition-colors duration-300 group-hover:border-gold/60 ${compact ? 'pb-3 pt-3 md:py-6' : 'py-5 md:py-6'}`}>
       {/* Without a logo, a spacer matches its net height so titles line up across a row. */}
       {logo ? (
         <img
@@ -102,23 +104,23 @@ const stackLine = visibleStack.join(' · ') + (remainingStack > 0 ? ` +${remaini
           height="56"
           loading="lazy"
           decoding="async"
-          class="app-logo relative z-10 -mt-12 mb-4 h-14 w-14"
+          class={`app-logo relative z-10 ${compact ? '-mt-8 mb-2 h-10 w-10 md:-mt-12 md:mb-4 md:h-14 md:w-14' : '-mt-12 mb-4 h-14 w-14'}`}
         />
       ) : (
-        <span class="block h-6" aria-hidden="true"></span>
+        <span class={`block ${compact ? 'h-4 md:h-6' : 'h-6'}`} aria-hidden="true"></span>
       )}
-      <div class="meta-mono flex items-baseline justify-between gap-4">
-        <span class="truncate">{role}</span>
+      <div class="meta-mono flex items-baseline justify-between gap-2 md:gap-4">
+        <span class={compact ? 'truncate max-md:hidden' : 'truncate'}>{role}</span>
         <span class="flex-none">{year}</span>
       </div>
 
-      <h3 class="mt-3 text-2xl leading-[1.06] transition-colors duration-200 group-hover:text-accent">
+      <h3 class={`leading-[1.06] transition-colors duration-200 group-hover:text-accent ${compact ? 'mt-1.5 text-lg md:mt-3 md:text-2xl' : 'mt-3 text-2xl'}`}>
         {title}
       </h3>
 
-      <p class="line-clamp-3 mt-3 text-sm leading-relaxed text-stone">{summary}</p>
+      <p class={`line-clamp-3 mt-3 text-sm leading-relaxed text-stone ${compact ? 'max-md:hidden' : ''}`}>{summary}</p>
 
-      <div class="mt-auto flex items-center justify-between gap-4 pt-6">
+      <div class={`mt-auto items-center justify-between gap-4 pt-6 ${compact ? 'hidden md:flex' : 'flex'}`}>
         <p class="min-w-0 truncate border-t border-line pt-3 font-mono text-[10px] uppercase tracking-[0.06em] text-stone" aria-label="Project technologies">
           {stackLine}
         </p>
