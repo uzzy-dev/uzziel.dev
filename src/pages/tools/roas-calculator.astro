@@ -1,0 +1,52 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import RoasCalculator from '../../islands/RoasCalculator.tsx';
+
+const toolJsonLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'Facebook Ads ROAS & Break-Even CPA Calculator',
+  url: 'https://uzzy.lol/tools/roas-calculator',
+  applicationCategory: 'BusinessApplication',
+  operatingSystem: 'Any',
+  author: {
+    '@type': 'Person',
+    name: 'Emmanuel Uzziel A. Malolos',
+    url: 'https://uzzy.lol/about',
+  },
+  description:
+    'Interactive Meta Ads unit economics, break-even CPA, break-even ROAS, kill-rule thresholds, and CTR/CVR sensitivity simulator.',
+});
+---
+
+<BaseLayout
+  title="Facebook Ads ROAS & Break-Even CPA Calculator - Uzziel Malolos"
+  description="Calculate break-even CPA, break-even ROAS, target margin CPA, kill-rule cutoffs, and CTR/CVR funnel sensitivity in real time."
+  jsonLd={toolJsonLd}
+>
+  <section class="container pb-8 pt-10 md:pt-14">
+    <div class="flex flex-wrap items-center justify-between gap-4 border-b border-line pb-4">
+      <div class="flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.15em] text-stone">
+        <a href="/tools" data-cursor="hover" class="link-line hover:text-accent">← All Tools</a>
+        <span aria-hidden="true">/</span>
+        <span class="text-accent">01 · Unit Economics</span>
+      </div>
+      <a href="/tools/ad-remixer" data-cursor="hover" class="link-line font-mono text-[10px] uppercase tracking-[0.15em] text-stone hover:text-accent">
+        Switch to Ad Copy Remixer →
+      </a>
+    </div>
+
+    <div class="pt-8">
+      <h1 style="font-size: clamp(2.2rem, 5vw, 4rem); line-height: 1.02;">
+        Facebook Ads ROAS &amp; <em class="text-accent">Break-Even CPA</em>
+      </h1>
+      <p class="mt-4 max-w-2xl text-base leading-relaxed text-stone">
+        Calculate exact contribution margin, break-even CPA/ROAS, daily pacing from CPM/CTR/CVR, and media-buyer kill rules before scaling spend.
+      </p>
+    </div>
+  </section>
+
+  <section class="container pb-20">
+    <RoasCalculator client:load />
+  </section>
+</BaseLayout>

@@ -1,0 +1,101 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const tools = [
+  {
+    n: '01',
+    slug: '/tools/roas-calculator',
+    badge: 'Unit Economics + Kill Rules',
+    title: 'Facebook Ads ROAS & Break-Even CPA Calculator',
+    summary:
+      'Dial in break-even CPA, break-even ROAS, target margin CPA, daily funnel pacing, automated stop-loss rules, and a 5x5 CTR by CVR sensitivity grid.',
+    bullets: [
+      'AOV, landed COGS, shipping, gateway fees, and target net margin',
+      'Live daily pacing from CPM, CTR, and landing-page CVR',
+      'Shareable URL scenarios for client Loom audits and Slack briefs',
+    ],
+    cta: 'Open ROAS Calculator',
+  },
+  {
+    n: '02',
+    slug: '/tools/ad-remixer',
+    badge: 'Creative Matrix + UTM Ops',
+    title: 'Ad Copy & Angle Remixer',
+    summary:
+      'Turn one product brief into six Meta Ads angles (PAS, Us vs. Old Way, Founder, Skeptic, Listicle, Offer) with mobile 125-char fold preview and CSV log export.',
+    bullets: [
+      'Live Mobile Feed preview with 125-char "...See more" cutoff toggle',
+      '40-char Headline and 30-char Description length guardrails',
+      'Standardized Meta ad naming convention, UTM URLs, and CSV export',
+    ],
+    cta: 'Open Ad Copy Remixer',
+  },
+];
+---
+
+<BaseLayout
+  title="Paid Social Tools - Uzziel Malolos"
+  description="Interactive Meta Ads unit economics, break-even ROAS calculator, and creative angle remixer built by Uzziel Malolos."
+>
+  <section class="container pb-12 pt-12 md:pt-16">
+    <div class="ledger-head" data-reveal>
+      <p class="eyebrow">Tools · Paid Social &amp; Growth Ops</p>
+      <p class="meta-mono hidden sm:block">Zero backend · Runs in-browser</p>
+    </div>
+
+    <div class="grid gap-8 pt-10 lg:grid-cols-[1.2fr_0.8fr] lg:items-end">
+      <div data-reveal>
+        <h1 style="font-size: clamp(2.6rem, 6.5vw, 5.2rem); line-height: 0.98;">
+          Working tools for <em class="text-accent">paid social teams.</em>
+        </h1>
+        <p class="mt-6 max-w-2xl text-lg leading-relaxed text-stone">
+          Two client-side prototypes I built to make media-buying math, kill-rule guardrails, and creative angle testing concrete instead of guesswork.
+        </p>
+      </div>
+      <div class="border-l border-line pl-6 text-sm text-stone" data-reveal data-reveal-delay="100">
+        <p class="meta-mono text-accent">Built for quick Loom audits</p>
+        <p class="mt-2 leading-relaxed">
+          Pre-fill inputs via URL parameters, copy ledger summaries for team Slack updates, or export structured creative logs straight to Google Sheets.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="container pb-20 pt-4">
+    <div class="grid gap-8 lg:grid-cols-2">
+      {tools.map((tool, i) => (
+        <article
+          class="flex h-full flex-col justify-between border border-line bg-raised p-6 md:p-8"
+          data-reveal
+          data-reveal-delay={i * 100}
+        >
+          <div>
+            <div class="flex items-baseline justify-between gap-4 border-b border-line pb-4">
+              <span class="font-display text-3xl text-gold" aria-hidden="true">{tool.n}</span>
+              <span class="meta-mono">{tool.badge}</span>
+            </div>
+
+            <h2 class="mt-6 text-2xl leading-tight md:text-3xl">{tool.title}</h2>
+            <p class="mt-3 text-sm leading-relaxed text-stone">{tool.summary}</p>
+
+            <ul class="mt-6 space-y-2.5 border-t border-line pt-5 text-sm">
+              {tool.bullets.map((b) => (
+                <li class="flex gap-2.5 leading-relaxed">
+                  <span aria-hidden="true" class="mt-[0.52em] inline-block h-[5px] w-[5px] flex-none bg-gold"></span>
+                  <span>{b}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="mt-8 border-t border-line pt-6">
+            <a href={tool.slug} data-cursor="hover" data-magnetic class="button-primary">
+              {tool.cta}
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

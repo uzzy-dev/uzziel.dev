@@ -1,0 +1,69 @@
+---
+const tools = [
+  {
+    n: '01',
+    href: '/tools/roas-calculator',
+    tag: 'Unit Economics + Kill Rules',
+    title: 'Facebook Ads ROAS & Break-Even CPA Calculator',
+    summary:
+      'Compute contribution margin, break-even CPA/ROAS, daily pacing from CPM/CTR/CVR, kill-rule cutoffs, and a 5x5 sensitivity matrix.',
+    urlLabel: 'uzzy.lol/tools/roas-calculator',
+  },
+  {
+    n: '02',
+    href: '/tools/ad-remixer',
+    tag: 'Creative Matrix + UTM Ops',
+    title: 'Ad Copy & Angle Remixer',
+    summary:
+      'Remix one product brief into six Meta Ads angles with mobile 125-char fold preview, standardized naming, UTM builder, and CSV export.',
+    urlLabel: 'uzzy.lol/tools/ad-remixer',
+  },
+];
+---
+
+<section id="live-tools" class="container scroll-mt-24 border-t border-line py-20 md:py-24" aria-labelledby="live-tools-title">
+  <div class="ledger-head" data-reveal>
+    <h2 id="live-tools-title">Live <em class="text-accent">paid social tools.</em></h2>
+    <p class="meta-mono hidden shrink-0 sm:block">04 · Interactive prototypes</p>
+  </div>
+
+  <div class="grid gap-6 pb-10 pt-10 md:grid-cols-[1fr_340px] md:items-end">
+    <p class="max-w-xl text-lg leading-relaxed text-stone" data-reveal>
+      Tiny, zero-backend web tools built to run right in the browser for media-buying audits, offer math, and creative angle testing.
+    </p>
+    <div class="md:justify-self-end" data-reveal data-reveal-delay="100">
+      <a href="/tools" data-cursor="hover" class="link-line font-mono text-xs uppercase tracking-[0.12em] text-ink transition-colors hover:text-accent dark:text-cream">
+        Open all tools <span aria-hidden="true">→</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
+    {tools.map((tool, i) => (
+      <a
+        href={tool.href}
+        data-cursor="hover"
+        data-cursor-label="Open tool"
+        class="group flex h-full flex-col justify-between border border-line bg-raised p-6 transition-colors duration-200 hover:border-gold md:p-7"
+        data-reveal
+        data-reveal-delay={i * 100}
+      >
+        <div>
+          <div class="flex items-baseline justify-between gap-4 border-b border-line pb-3.5">
+            <span class="font-display text-2xl text-gold" aria-hidden="true">{tool.n}</span>
+            <span class="meta-mono">{tool.tag}</span>
+          </div>
+          <h3 class="mt-5 text-2xl leading-tight transition-colors group-hover:text-accent">{tool.title}</h3>
+          <p class="mt-3 text-sm leading-relaxed text-stone">{tool.summary}</p>
+        </div>
+
+        <div class="mt-6 flex items-center justify-between gap-4 border-t border-line pt-4">
+          <span class="font-mono text-[11px] text-stone">{tool.urlLabel}</span>
+          <span class="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-accent">
+            Launch tool <span aria-hidden="true" class="inline-block transition-transform duration-200 group-hover:translate-x-1">→</span>
+          </span>
+        </div>
+      </a>
+    ))}
+  </div>
+</section>

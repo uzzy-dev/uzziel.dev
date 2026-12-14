@@ -1,30 +1,39 @@
 ---
 title: "Project Nero"
-role: "Solo developer"
+role: "Solo developer · Unreal & backend"
 year: 2026
-stack: ["Three.js", "TypeScript", "React", "Colyseus", "PostgreSQL", "Blender"]
-summary: "An isometric cyberpunk multiplayer RPG with a Three.js world, server-authoritative combat, persistent quests, and a growing cast of original characters."
+stack: ["Unreal Engine 5.8", "C++", "Colyseus", "Fastify", "PostgreSQL", "Blender"]
+summary: "An open-world cyberpunk MMORPG running on a native Unreal Engine 5.8 client with 10 districts, SIGNAL BLEED HUD/audio, and a server-authoritative Colyseus backend."
 cover: "/covers/project-nero.webp"
 logo: "/logos/project-nero.webp"
 status: "in-progress"
-order: -8
+order: -29
 featured: true
 ---
 
-Project Nero is a cyberpunk multiplayer RPG that runs in a browser. Its current world is isometric 3D: layered city streets, industrial interiors, operatives, and creatures rendered in Three.js. The underlying simulation stays planar, so changing the presentation does not change who decides where a character can move or whether an attack lands.
+Project Nero started as a browser prototype and graduated in December 2026 into a native **Unreal Engine 5.8** first-person cyberpunk MMORPG (`unreal/Nero`) backed by a pnpm/Turborepo TypeScript server. One server-authoritative simulation (`NeroMovementSim` mirrored bit-for-bit against `@project-nero/shared` in TypeScript) powers fixed-step combat, quests, crews, and 50-player Colyseus zone rooms.
 
-I build across the client, game server, and art pipeline. React handles account and character interfaces, Phaser retains input and HUD responsibilities, Fastify serves authenticated APIs, and Colyseus manages server-authoritative zone rooms. PostgreSQL and Drizzle persist the game's durable state.
+<figure class="case-figure case-wide">
+  <img src="/work/project-screenshots/project-nero/street-night.webp" alt="Project Nero Unreal Engine 5.8 night cyberpunk street with neon shopfronts, wet asphalt reflections, and operatives." />
+  <figcaption>Native Unreal Engine 5.8 open-world street lighting, wet puddle reflections, and district signage.</figcaption>
+</figure>
 
-## Enemies you can outplay
+## Ten streaming districts and open-world transit
 
-Enemies telegraph attacks before resolving them. Movement, positioning, and timing give a player something to learn, while the server checks the outcome. Client prediction and reconciliation keep local movement responsive; buffered interpolation makes other characters readable between network snapshots.
+Ten 280-meter districts baked from the city atlas (including Nero Station, Neon Market, Blackglass District, The Glow, Corporate Towers, Data Fortress, The Nexus Core, The Undernet, plus 1v1 and 2v2 arena zones) stream seamlessly with a permanent far horizon layer and 24-meter detail chunks holding 72-82 fps. Players cross districts on foot, climb walkable tower lobbies, take transit gates, or pilot three ride modes across four camera views.
 
-Quests, NPC conversations, equipment, and faction progression give that combat a longer arc. The inventory uses an armory schematic: equipment sockets surround the operative, the bag groups items by purpose, and the inspector compares actual attributes before a change. Controls support deliberate selection as well as faster gear gestures.
+<figure class="case-figure case-wide">
+  <img src="/work/project-screenshots/project-nero/neon-underpass.webp" alt="Project Nero Neon Underpass safe zone showing transit board, stalls, NPCs, held blade, and flying-car HUD readout." />
+  <figcaption>Neon Underpass transit concourse with live departure signage, vendor stalls, and vehicle HUD.</figcaption>
+</figure>
 
-## Building a recognizable world
+## SIGNAL BLEED HUD, procedural FX, and Tab operative systems
 
-Blender-authored characters, armor, weapons, and props bring the art closer to the game's own setting. Materials, silhouettes, held equipment, and animation need to work together in the actual renderer. Quality settings bound optional effects, and reduced motion keeps essential combat information while quieting decorative movement.
+The native client replaces legacy browser panels with the code-first **SIGNAL BLEED** interface: 11 compiled materials, 64 FX gallery scenes, 97 synthesized audio families (341 clips), and a unified Tab operative menu covering Gear loadouts, Forge crafting, Skill trees, Crews, Market trading, and Display settings.
 
-The project also supports local hosting for development and shared sessions. Accounts and persistent game state remain server responsibilities rather than browser claims.
+<figure class="case-figure case-wide">
+  <img src="/work/project-screenshots/project-nero/operative-gear.webp" alt="Project Nero SIGNAL BLEED Gear menu showing Kestrel Vanguard loadout slots, item stats, power ring, and 3D Cipher Blade preview." />
+  <figcaption>SIGNAL BLEED Tab operative menu (`02 GEAR`) comparing equipped loadout stats against Cipher Blade.</figcaption>
+</figure>
 
-Nero is still in active development. The current work refines movement, combat readability, inventory, and the character-art pipeline. Local browser and multiplayer checks guide those changes; broader network play, final visual acceptance, and a public release remain their own milestones.
+The monorepo pairs Fastify authenticated HTTP routes, Colyseus zone state, Drizzle ORM over PostgreSQL/PGlite, and automated `-NeroBench` performance tests enforcing frame-time budgets across districts.

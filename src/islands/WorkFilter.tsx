@@ -32,6 +32,11 @@ const STACK_MATCH: Record<Exclude<FilterKey, 'all' | 'active' | 'shipped'>, stri
   game: [
     'godot',
     'gdscript',
+    'jolt physics',
+    'glsl shaders',
+    'webgl2',
+    'unreal engine',
+    'c++',
     'aseprite',
     'mobile game',
     'phaser',

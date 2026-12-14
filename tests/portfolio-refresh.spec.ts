@@ -1,9 +1,9 @@
 import { test, expect } from '@playwright/test';
 
 const latest = [
-  'spinroot', 'rimegard', 'cozy-party-steam', 'foodtogo', 'mao-bay', 'think-5', 'through-his-eyes', 'monte-carlo-laguna',
+  'kabsarap', 'spinroot', 'rimegard', 'cozy-party-steam', 'foodtogo', 'mao-bay', 'think-5', 'through-his-eyes', 'monte-carlo-laguna',
   'the-last-moon', 'jelly-rune-rush', 'what-if-series', 'bible-story-animations', 'night-market',
-  'fitpace', 'eco-man', 'comtus-ai', 'unaccounted', 'bookdesk',
+  'fitpace', 'eco-man', 'comtus-ai', 'unaccounted', 'bookdesk', 'project-nero',
 ];
 
 test('recent projects have working case studies and artwork', async ({ page, request }) => {
@@ -174,10 +174,47 @@ test('latest Nov 2026 projects, Comtus demo video, and motion chrome render clea
   expect(comtusSrc).toBe('/work/project-screenshots/comtus-ai/how-it-works.mp4');
   expect((await request.head(comtusSrc!)).status()).toBe(200);
 
-  for (const slug of ['spinroot', 'rimegard', 'cozy-party-steam', 'foodtogo', 'mao-bay', 'think-5', 'through-his-eyes', 'monte-carlo-laguna']) {
+  for (const slug of ['kabsarap', 'spinroot', 'rimegard', 'cozy-party-steam', 'foodtogo', 'mao-bay', 'think-5', 'through-his-eyes', 'monte-carlo-laguna', 'project-nero']) {
     const res = await page.goto(`/work/${slug}/`);
     expect(res?.status()).toBe(200);
     await expect(page.locator('#case-cover-img')).toBeVisible();
     await expect.poll(() => page.locator('#case-cover-img').evaluate((el) => (el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
   }
+});
+
+test('Paid Social prototypes work end to end on desktop and mobile', async ({ page }) => {
+  await page.goto('/');
+  const toolsSection = page.locator('#live-tools');
+  await toolsSection.scrollIntoViewIfNeeded();
+  await expect(toolsSection.locator('a[href="/tools/roas-calculator"]')).toBeVisible();
+  await expect(toolsSection.locator('a[href="/tools/ad-remixer"]')).toBeVisible();
+
+  await page.goto('/tools/roas-calculator/');
+  await expect(page.locator('h1')).toContainText('ROAS');
+  await page.getByRole('button', { name: 'PH COD Store' }).click();
+  await expect(page.locator('#roas-aov')).toHaveValue('1299');
+  await expect(page.getByText('Media-Buyer Decision')).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  expect(
+    await page.evaluate(() =>
+      Array.from(document.querySelectorAll('main section, main .border')).every(
+        (el) => el.getBoundingClientRect().right <= window.innerWidth + 1,
+      ),
+    ),
+  ).toBe(true);
+
+  await page.goto('/tools/ad-remixer/');
+  await expect(page.locator('h1')).toContainText('Angle Remixer');
+  await page.getByRole('button', { name: 'Local Food (PH)' }).click();
+  await expect(page.locator('#remix-brand')).toHaveValue('Kabsarap Chicken Kabsa');
+  await page.getByRole('tab', { name: /Us vs. Old Way/i }).click();
+  await expect(page.getByText('Split-screen status quo contrast')).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  expect(
+    await page.evaluate(() =>
+      Array.from(document.querySelectorAll('main section, main .border')).every(
+        (el) => el.getBoundingClientRect().right <= window.innerWidth + 1,
+      ),
+    ),
+  ).toBe(true);
 });

@@ -1,47 +1,31 @@
 ---
-title: "Cozy Party: Steam Edition"
+title: "Cozy Party: Unity Edition (Archived)"
 role: "Solo developer · Unity & Blender"
 year: 2026
-stack: ["Unity 6", "C#", "URP", "Blender", "Steam"]
-summary: "A PC-exclusive Unity 6 URP active-ragdoll 3D party brawler and board game with 14-shell volumetric plush fur, six playable scenes, and Steam lobby hooks."
+stack: ["Unity 6", "C#", "URP", "Blender"]
+summary: "Earlier Unity 6 URP active-ragdoll prototype for Cozy Party with 14-shell volumetric plush fur and six playable scenes, later succeeded by the Godot 4.6 rebuild."
 cover: "/covers/cozy-party-steam.webp"
 logo: "/logos/cozy-party-steam.webp"
-status: "in-progress"
+status: "archived"
 order: -30
 featured: false
 ---
 
-Cozy Party: Steam Edition rebuilds the [browser edition](/work/cozy-party-game) from scratch for PC on Unity 6 (`6000.6.9f1`, URP 17, Linear ACES). Every character runs on an active-ragdoll 14-bone plushie rig wrapped in a 14-shell volumetric fur shader with multi-light combed sheen, blinking eyelids, KO stars, and grounded contact shadows.
+Cozy Party: Unity Edition explored a PC-native rewrite of the original browser party game on Unity 6 (`6000.6.9f1`, URP 17, Linear ACES). It proved out the 14-bone active-ragdoll plushie rig, a 14-shell volumetric fur shader with combed rim sheen, and six vertical-slice scenes before the PC/Steam production line moved to [Cozy Party in Godot 4.6](/work/cozy-party-game).
 
 <figure class="case-figure case-wide">
-  <img src="/work/project-screenshots/cozy-party-steam/ice-sumo.webp" alt="Cozy Party Steam Edition Ice Sumo arena with four furry 3D plush animals, wooden crates, giant mallet, and frying pan on a cracked glacier floe." />
-  <figcaption>Ice Sumo Vertical Slice: active-ragdoll brawling with pickup weapons and knockable crates.</figcaption>
+  <img src="/work/project-screenshots/cozy-party-steam/ice-sumo.webp" alt="Cozy Party Unity edition Ice Sumo arena with four furry 3D plush animals, wooden crates, giant mallet, and frying pan on a cracked glacier floe." />
+  <figcaption>Ice Sumo vertical slice in Unity 6 URP with active-ragdoll brawling and pickup weapons.</figcaption>
 </figure>
 
-## Six playable scenes in one suite
+## What the Unity prototype proved
 
-1. **Clubhouse Lobby:** Interactive 3D warm-up room with a kickable soccer ball, live plush tint preview, map and rules selector, career stats, and Steam lobby hook.
-2. **Board Party:** 24-tile branching 3D island across Emerald Meadow (Windmill Gale), Sunken Atoll (High Tide), and Starry Summit (Meteor Strikes), complete with 30 HP Pummel items, Item Shop, 3D dice, golden Trophies, and automatic minigame rotation.
-3. **Ice Sumo:** Slippery ice floe brawler with Giant Mallet, Frying Pan, Bomb, Freeze Ray, and Banana Peel pickups.
-4. **Plush Soccer:** 2v2 active-ragdoll pitch with a bouncy physics ball, 60-second clock, first-to-3 goals, and striker bots.
-5. **Crumble Drop:** Two-tier 74-tile falling hexagon survival arena.
-6. **Podium Finale:** 6.5-second playable victory brawl ending in a framed Polaroid snapshot.
+1. **Clubhouse Lobby & Board Party:** 24-tile branching 3D island across Emerald Meadow, Sunken Atoll, and Starry Summit with 30 HP Pummel items, 3D dice, and automatic minigame rotation.
+2. **Core Brawls:** Ice Sumo pickups (Giant Mallet, Frying Pan, Bomb, Freeze Ray, Banana Peel), 2v2 Plush Soccer, 74-tile Crumble Drop, and a playable Podium Finale.
 
 <figure class="case-figure case-wide">
-  <img src="/work/project-screenshots/cozy-party-steam/board.webp" alt="Cozy Party Steam Edition Emerald Meadow 24-tile branching 3D island board with spinning windmill, cottages, and four plush characters around a 3D die." />
-  <figcaption>Emerald Meadow: 24-tile branching island board with round-end minigame rotation.</figcaption>
+  <img src="/work/project-screenshots/cozy-party-steam/board.webp" alt="Cozy Party Unity edition Emerald Meadow 24-tile branching 3D island board." />
+  <figcaption>Emerald Meadow 24-tile branching island board in Unity 6 URP.</figcaption>
 </figure>
 
-<figure class="case-figure case-wide">
-  <img src="/work/project-screenshots/cozy-party-steam/clubhouse.webp" alt="Cozy Party Steam Edition 3D Clubhouse Lobby with four costumed plush characters surrounding a soccer ball in front of a goal net." />
-  <figcaption>Clubhouse Lobby warm-up space before launching Board Party or brawls.</figcaption>
-</figure>
-
-<figure class="case-figure case-wide">
-  <img src="/work/project-screenshots/cozy-party-steam/soccer.webp" alt="Cozy Party Steam Edition 2v2 Plush Soccer arena with blue and red goals surrounded by ocean water and trees." />
-  <figcaption>Plush Soccer: physics-driven 2v2 matches against striker bots or local gamepads.</figcaption>
-</figure>
-
-## Physics, fur shading, and tactile Paper & Sticker UI
-
-Recent passes tuned non-alloc active-ragdoll gait blending and counter-steering, added URP bloom and depth of field, painted procedural PBR surface textures (wood planks, stone cliffs, rug weave, roof shingles), and introduced a full Paper & Sticker UI theme with gamepad navigation.
+Following the December 2026 architecture consolidation, the Unity project was archived while all 22 minigames, three boards, Felt & Thread UI, and Windows packaging continue actively in [Cozy Party (Godot 4.6)](/work/cozy-party-game).

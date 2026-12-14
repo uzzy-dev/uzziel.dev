@@ -1,40 +1,42 @@
 ---
-title: "Eco-Man"
-role: "Product designer · Android and backend developer"
+title: "Eco Gain"
+role: "Product designer · Android and full-stack developer"
 year: 2026
-stack: ["Kotlin", "Jetpack Compose", "Room", "FastAPI", "PostgreSQL"]
-summary: "An Android business record book for reviewed receipts, sales, expenses, and statements — with private originals, portable backups, and explicit sharing."
+stack: ["Kotlin", "Jetpack Compose", "Room", "Next.js", "FastAPI", "PostgreSQL"]
+summary: "Formerly Eco-Man: an Android and web bookkeeping assistant for small businesses with receipt scanning, double-entry sheets, country packs, and private backups."
 cover: "/covers/eco-man.webp"
 logo: "/logos/eco-man.webp"
+liveUrl: "https://eco-gain.online"
 status: "in-progress"
 order: -40
 featured: true
 highlight: true
 ---
 
-Eco-Man starts with a familiar small-business problem: the records exist, but they are scattered across receipts, statements, and somebody's memory. The Android app gives those records a home. Owners can review document details, save sales and expenses, and read their books through a calm, legible interface.
+Eco Gain (formerly Eco-Man) tackles a recurring small-business bottleneck: sales and expense records sit scattered across paper receipts, bank PDFs, and chats. The native Android app (`com.aistudio.ecoman.greenacnt`) and companion Next.js web workspace (`app.eco-gain.online`) turn those captures into reviewed Books and balanced double-entry Sheets through a calm, calculator-inspired interface.
 
-I work across the native Kotlin and Jetpack Compose application, its Room database, and the FastAPI backend. The design uses the character of a desk calculator and a ruled record book. Large amounts, readable labels, and direct actions matter more than filling a dashboard with charts.
+I build across the Kotlin and Jetpack Compose Android client, local Room storage, FastAPI server on Railway, Supabase PostgreSQL ledger, and the Next.js business workspace. The Rive mascot Nomi guides onboarding and record checks while keeping every figure grounded in owner verification.
 
 <figure class="case-figure case-phones">
   <div>
-    <img src="/work/eco-man/today.webp" alt="Today screen: the month's recorded sales and expenses on a calculator-style panel, with Scan a receipt and Add expense buttons" width="540" height="1128" loading="lazy" />
-    <img src="/work/eco-man/books.webp" alt="Books screen: dated expenses with vendors, categories, amounts, and a Needs Info flag" width="540" height="1128" loading="lazy" />
-    <img src="/work/eco-man/sheets.webp" alt="Sheets screen: transactions in rows, with a warning about records missing a payment date" width="540" height="1128" loading="lazy" />
+    <img src="/work/eco-man/today.webp" alt="Eco Gain Today screen: recorded sales and expenses on a calculator-style panel, Nomi mascot, and Scan a receipt button." width="540" height="1128" loading="lazy" />
+    <img src="/work/eco-man/books.webp" alt="Eco Gain Books screen: dated expenses with vendors, categories, carbon estimates, and Prepared for Review badges." width="540" height="1128" loading="lazy" />
+    <img src="/work/eco-man/sheets.webp" alt="Eco Gain Sheets screen: double-entry income statement account balances in PHP." width="540" height="1128" loading="lazy" />
   </div>
-  <figcaption>Today, Books, and Sheets in the light theme, filled with sample records from testing.</figcaption>
+  <figcaption>Today, Books, and double-entry Sheets in the refreshed Eco Gain Android interface.</figcaption>
 </figure>
 
-## Read, review, then save
+## Read, review, then post to double-entry sheets
 
-Receipt and bank-statement capture lead into different review flows. Extracted text is a draft. The owner checks dates, amounts, classifications, and selected rows before saving. Repayments and transfers need their own meaning so they do not quietly become another purchase or sale.
+Receipt, invoice, and bank-statement scans enter as drafts rather than unverified ledger entries. Owners confirm dates, vendors, VAT splits, and classifications before posting into double-entry journals, ledgers, trial balances, balance sheets, and income statements, plus multi-sheet Excel exports and activity-based emissions estimates.
 
-Original documents stay private by default. The app keeps the source available beside the saved record and supports portable backup and restore. Missing details stay unknown until someone supplies them; a blank payment date should never become an invented transaction date.
+<figure class="case-figure case-wide">
+  <img src="/work/eco-man/editorial-desk.webp" alt="Eco Gain editorial book and paper receipts on a bright worktable." width="1200" height="800" loading="lazy" />
+  <figcaption>Calm desk-first identity designed for owners reviewing records between shifts.</figcaption>
+</figure>
 
-## Sharing is a decision
+## Country packs, encrypted backups, and six languages
 
-Account-owned local Books and optional Cloud Books serve different working needs. Team access follows business membership and explicit consent. A shared financial record does not automatically give someone its original document. Read-only document sharing and original transfer require their own choices.
+Recent releases through v1.0.27 eliminated ads, introduced guest-first local mode alongside Google sign-in and team Cloud Books, added passphrase-encrypted backups and app lock, and shipped localized tax-report drafts across Philippines, Belgium, and South Korea packs in six languages (English, Filipino, Dutch, French, German, and Korean).
 
-The assistant can discuss saved information and explain available summaries. People remain responsible for their records and review. Eco-Man does not file government forms or certify compliance.
-
-Android is the current priority (v1.0.14 builds), with English, full Filipino, and Belgian (`nl-BE`, `fr-BE`, `de-BE`) localization, unified scrolling Sheets views, enlarged-text layouts, and recoverable error states. Working tester builds and backend deployments support continued development; store, physical-device, and business-pilot acceptance remain separate milestones. The aim is a dependable record book that a busy owner can return to tomorrow.
+The backend and Android suites hold 930 passing FastAPI server tests and 543 passing Android unit tests across live Railway and Vercel deployments (`eco-gain.online` and `app.eco-gain.online`). Eco Gain prepares records and filing reminders cleanly; owners and accountants retain full final sign-off.

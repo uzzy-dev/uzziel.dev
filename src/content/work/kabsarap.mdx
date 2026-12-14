@@ -1,0 +1,40 @@
+---
+title: "Kabsarap"
+role: "Designer · full-stack developer"
+year: 2026
+stack: ["HTML", "CSS", "JavaScript", "Supabase", "Vercel"]
+summary: "Made-to-order Chicken Kabsa storefront, live Supabase order tracker, and owner operations console built for a local food business in Bay, Laguna."
+cover: "/covers/kabsarap.webp"
+liveUrl: "https://kabsarap.vercel.app"
+status: "live"
+order: -34
+featured: false
+---
+
+Kabsarap is a single-product ordering site for made-to-order Chicken Kabsa in Bay, Laguna: spiced kabsa rice, chicken leg quarter in savory gravy, crispy fried onions, potato wedges, and atsara packed at P120 per box. Instead of losing margin to third-party delivery apps, customers order directly from the site, pay with cash or GCash QR, and track order progress in real time.
+
+<figure class="case-figure case-wide">
+  <img src="/work/project-screenshots/kabsarap/hero-desktop.webp" alt="Kabsarap storefront hero showing Chicken Kabsa photo, price tag, and direct Order now call to action." />
+  <figcaption>Storefront hero built around one focused product, local Taglish copy, and fast order entry.</figcaption>
+</figure>
+
+## Server-enforced order rules and live tracking
+
+Every order passes through a PostgreSQL `place_order` RPC inside Supabase with row-level security. Server checks enforce 1 to 30 boxes per ticket, operating hours from 10:00 AM to 8:00 PM Asia/Manila, at least a 2-hour prep lead window, scheduling up to 14 days out, and a cap of 5 open orders per phone number.
+
+<figure class="case-figure case-wide">
+  <img src="/work/project-screenshots/kabsarap/order-desktop.webp" alt="Kabsarap online order form with quantity stepper, Pickup or Delivery toggle, Asia/Manila slot picker, and GCash or Cash payment options." />
+  <figcaption>Order intake with live box pricing, pickup/delivery switching, and Manila schedule rules.</figcaption>
+</figure>
+
+<figure class="case-figure case-phones">
+  <div>
+    <img src="/work/project-screenshots/kabsarap/mobile-home.webp" alt="Kabsarap mobile hero screen on a 390px viewport." />
+    <img src="/work/project-screenshots/kabsarap/mobile-track.webp" alt="Kabsarap customer order tracker screen showing live order status steps." />
+  </div>
+  <figcaption>Mobile storefront and customer order tracker (new, confirmed, cooking, ready, done).</figcaption>
+</figure>
+
+## Owner operations console without build overhead
+
+The site runs as lean static HTML, CSS, and vanilla ES modules (`index.html`, `admin.html`, `shared.js`) deployed on Vercel with zero framework bloat. Authenticated owners open `admin.html` to receive live order alerts, toggle payment and kitchen stages, generate one-tap SMS confirmation replies, and display the verified QR Ph payment card when orders choose GCash.

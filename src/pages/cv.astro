@@ -111,6 +111,16 @@ const socialLinks = socials.filter((s) => s.url);
     <div class="ledger-head">
       <p class="eyebrow">04 · Selected projects (2026)</p>
     </div>
+    <div class="mt-6 flex flex-wrap items-center justify-between gap-4 border border-line bg-surface px-5 py-4">
+      <div>
+        <p class="meta-mono text-accent">Live interactive tools</p>
+        <p class="mt-1 text-sm text-stone">Client-side Meta Ads calculators and creative tools built on this domain.</p>
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <a href="/tools/roas-calculator" class="button-secondary">ROAS Calculator →</a>
+        <a href="/tools/ad-remixer" class="button-secondary">Ad Copy Remixer →</a>
+      </div>
+    </div>
     <div class="pt-8">
       {projects.map((p, i) => (
         <div class="ledger-row grid grid-cols-[2.5rem_1fr] items-baseline gap-4 border-b border-line py-4 first:border-t md:grid-cols-[2.5rem_220px_1fr] md:gap-6">

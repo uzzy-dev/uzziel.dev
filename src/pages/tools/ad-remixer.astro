@@ -1,0 +1,52 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdCopyRemixer from '../../islands/AdCopyRemixer.tsx';
+
+const toolJsonLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'Meta Ad Copy & Angle Remixer',
+  url: 'https://uzzy.lol/tools/ad-remixer',
+  applicationCategory: 'BusinessApplication',
+  operatingSystem: 'Any',
+  author: {
+    '@type': 'Person',
+    name: 'Emmanuel Uzziel A. Malolos',
+    url: 'https://uzzy.lol/about',
+  },
+  description:
+    'Generate six Meta Ads creative angles from one product brief with mobile feed truncation preview, naming conventions, UTM builder, and CSV export.',
+});
+---
+
+<BaseLayout
+  title="Ad Copy & Angle Remixer - Uzziel Malolos"
+  description="Remix one product brief into six Meta Ads copy angles with mobile 125-char fold preview, campaign naming, UTM URLs, and CSV creative log export."
+  jsonLd={toolJsonLd}
+>
+  <section class="container pb-8 pt-10 md:pt-14">
+    <div class="flex flex-wrap items-center justify-between gap-4 border-b border-line pb-4">
+      <div class="flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.15em] text-stone">
+        <a href="/tools" data-cursor="hover" class="link-line hover:text-accent">← All Tools</a>
+        <span aria-hidden="true">/</span>
+        <span class="text-accent">02 · Creative Ops</span>
+      </div>
+      <a href="/tools/roas-calculator" data-cursor="hover" class="link-line font-mono text-[10px] uppercase tracking-[0.15em] text-stone hover:text-accent">
+        Switch to ROAS Calculator →
+      </a>
+    </div>
+
+    <div class="pt-8">
+      <h1 style="font-size: clamp(2.2rem, 5vw, 4rem); line-height: 1.02;">
+        Ad Copy &amp; <em class="text-accent">Angle Remixer</em>
+      </h1>
+      <p class="mt-4 max-w-2xl text-base leading-relaxed text-stone">
+        Turn one offer brief into six Meta Ads creative variations with 125-char mobile fold checks, standardized ad naming, UTM links, and CSV export.
+      </p>
+    </div>
+  </section>
+
+  <section class="container pb-20">
+    <AdCopyRemixer client:load />
+  </section>
+</BaseLayout>

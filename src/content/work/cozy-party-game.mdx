@@ -1,44 +1,48 @@
 ---
 title: "Cozy Party"
-role: "Solo developer"
+role: "Solo developer · Godot & Blender"
 year: 2026
-stack: ["JavaScript", "three.js", "Electron", "WebRTC", "Vercel"]
-summary: "A Pummel Party-style couch and online 3D party game for 1 to 8 players: walkable lobby, branching island board, 22 minigames, and Paper & Ink sticker UI on web and Windows."
+stack: ["Godot 4.6", "GDScript", "Jolt Physics", "Blender", "3D"]
+summary: "A 1-to-8 player plush physics party game rebuilt in Godot 4.6 and Jolt for Steam: 3D island boards, 22 minigames, Felt & Thread UI, and active-ragdoll brawling."
 cover: "/covers/cozy-party-game.webp"
-liveUrl: "https://cozy-party-indol.vercel.app"
-status: "live"
+status: "in-progress"
 order: -25
 featured: true
 ---
 
-Cozy Party is the game you open when friends are ready to play right away: articulated 3D plush kin racing across an island board and competing across 22 minigames, straight from a browser tab or standalone Windows desktop EXE. No accounts and no friction to start a match.
+Cozy Party is a couch-and-online party brawler where soft, wobbly plush toys shove, grab, and tumble across 22 short minigames stitched together by a competitive board game of coins, sabotage items, and trophies. After shipping earlier WebGL and Unity prototypes, development consolidated onto a clean **Godot 4.6.3 + Jolt Physics** build aimed directly at PC and Steam.
 
 <figure class="case-figure case-wide">
-  <img src="/work/project-screenshots/cozy-party-home.webp" alt="Cozy Party v1.2 title screen with a live 3D clubhouse diorama, plush characters, Paper & Ink die-cut sticker buttons, and career passport." />
-  <figcaption>Live 3D title screen diorama and Paper & Ink die-cut sticker UI overhaul (v1.2.0).</figcaption>
+  <img src="/work/project-screenshots/cozy-party-home.webp" alt="Cozy Party Godot title diorama showing stitched Felt and Thread buttons beside six plush animal toys on a tabletop stage." />
+  <figcaption>Godot 4.6 title diorama and Felt &amp; Thread sewn UI built for couch-distance readability.</figcaption>
 </figure>
 
-## 3D board, walkable lobby, and 22 minigames
+## Felt & Thread UI and six rigged plush toys
 
-The latest visual and physics passes rebuilt character rendering and presentation end to end: physical velvet plush sheen with fuzz shells, glossy eyes and noses, procedural PBR surface maps, 2048px soft shadows, full-body jump and locomotion articulation, and a custom clubhouse prop kit.
+Menus look stitched rather than printed: cream felt patches, running-stitch borders, hang-tag counters, and player-colored focus rings that scale cleanly across 1080p desktop displays and handheld screens. All six playable characters (Berry, Toffee, Mochi, Pebble, Paprika, and Frog) share a responsive `PlushFighter` active-ragdoll rig with articulated waddle gaits, heavy swings, grabs, knockouts, and live animated portraits rendered through one shared `CastViewport`.
 
 <figure class="case-figure case-wide">
-  <img src="/work/project-screenshots/cozy-party/lobby.webp" alt="Cozy Party walkable 3D party lobby with four customizable plush characters, bot selectors, board maps, and online room controls." />
-  <figcaption>Walkable 3D party lobby supporting 1 to 8 players across shared keyboard, gamepads, bots, and phones.</figcaption>
+  <img src="/work/project-screenshots/cozy-party/lobby.webp" alt="Cozy Party 8-seat party lobby with stitched character cards, controller/keyboard assignments, bot skill controls, and board rule selector." />
+  <figcaption>Eight-seat local lobby supporting mixed keyboards, gamepads, and configurable CPU bots.</figcaption>
+</figure>
+
+## Three island boards and 22 minigames
+
+Board Party mixes *Pummel* rules (30 HP combat, knockouts, coin-priced trophies) and *Classic* rules across three themed island maps, rotating seamlessly into Gauntlet runs and Free Play across all 22 minigames.
+
+<figure class="case-figure case-wide">
+  <img src="/work/project-screenshots/cozy-party/board.webp" alt="Cozy Party 8-player board HUD showing stitched coin, trophy, and HP panels around plush characters and a giant stitched die." />
+  <figcaption>Board Party HUD and 3D dice turns across 8 simultaneous human and bot seats.</figcaption>
 </figure>
 
 <figure class="case-figure case-wide">
-  <img src="/work/project-screenshots/cozy-party/board.webp" alt="Cozy Party Emerald Meadow 3D island board turn with four animal kin standing on circular tiles and trophy HUD." />
-  <figcaption>Emerald Meadow 3D board mode with branching paths, item shops, sabotage, and trophy chases.</figcaption>
+  <img src="/work/project-screenshots/cozy-party/brawl.webp" alt="Cozy Party Ice Sumo arena with six plush toys colliding on a floating ice floe." />
+  <figcaption>Ice Sumo brawl physics in Godot 4.6 + Jolt with knockout rings and timed hazards.</figcaption>
 </figure>
-
-## Online WebRTC rooms, desktop EXE, and Steam edition
-
-Up to 8 players share a single keyboard on couch night, plug in gamepads, or scan a lobby QR code from a phone over WebRTC peer channels backed by a dedicated Singapore Railway signaling server and Cloudflare TURN relay credentials.
 
 <figure class="case-figure case-wide">
-  <img src="/work/project-screenshots/cozy-party/soccer.webp" alt="Cozy Party Plush Pitch 3D soccer minigame mid-match with flying plush players, soccer ball, and KO indicators." />
-  <figcaption>Plush Pitch and 21 other 3D minigames with fast input coalescing and mid-match seat rejoin.</figcaption>
+  <img src="/work/project-screenshots/cozy-party/podium.webp" alt="Cozy Party victory podium with penguin, bunny, cat, and bear plushies beneath colorful bunting." />
+  <figcaption>End-of-match podium awards and winner showcase.</figcaption>
 </figure>
 
-Play immediately in any browser at [cozy-party-indol.vercel.app](https://cozy-party-indol.vercel.app), or see the companion Unity 6 URP PC build in [Cozy Party: Steam Edition](/work/cozy-party-steam).
+Automated verification covers 44/44 headless bot matrices, 66/66 Free Play sweeps across all 22 minigames, 3-round board simulations on every map, UI shrink/alignment checks across widths, and a Windows Desktop export pipeline.

@@ -8,7 +8,7 @@ export const resumeData = {
   github: ['https://github.com/yuzuruu29', 'https://github.com/uzzy-malolos'],
   website: 'https://uzzy.lol',
   summary:
-    'Full-stack creator and Levi Co. co-founder from Bay, Laguna, with 5+ years in digital content production, social media management, and video editing. Ships Android apps (Kotlin, Jetpack Compose), cross-platform mobile apps (Expo, React Native, Capacitor), local-first desktop tools (Tauri, Electron), and web products (React, Next.js, Astro). Builds indie games in Godot 4.6, Unity 6 URP, Roblox Studio, and three.js, produces scripted animation and short-film pipelines in Python and FFmpeg, and uses AI tools and agent systems to speed up development and content work.',
+    'Full-stack creator and Levi Co. co-founder from Bay, Laguna, with 5+ years in digital content production, social media management, and video editing. Ships Android apps (Kotlin, Jetpack Compose), cross-platform mobile apps (Expo, React Native, Capacitor), local-first desktop tools (Tauri, Electron), and web products (React, Next.js, Astro, Supabase). Builds indie games in Godot 4.6, Unreal Engine 5.8, Roblox Studio, and WebGL2, produces scripted animation pipelines in Python and FFmpeg, and builds interactive paid-social and AI tools.',
 
   skills: [
     {
@@ -25,7 +25,7 @@ export const resumeData = {
     },
     {
       group: 'Game Development',
-      items: ['Godot 4.6', 'GDScript', 'Unity 6', 'C#', 'URP', 'Shaders', 'Roblox Studio', 'Luau', 'Phaser 3', 'Blender', 'Aseprite', '2D Pixel Art'],
+      items: ['Godot 4.6', 'GDScript', 'Jolt Physics', 'GLSL Shaders', 'Unreal Engine 5.8', 'C++', 'WebGL2', 'Unity 6', 'Roblox Studio', 'Luau', 'Blender', 'Aseprite'],
     },
     {
       group: 'AI & Automation',
@@ -33,7 +33,7 @@ export const resumeData = {
     },
     {
       group: 'Paid Social & Marketing Ops',
-      items: ['Meta Ads Manager', 'Campaign naming', 'Creative logs', 'Kill-rule tracking', 'Google Sheets reporting', 'YouTube Studio'],
+      items: ['Meta Ads Manager', 'ROAS & Break-Even CPA modeling', 'Creative angle testing', 'Campaign naming & UTMs', 'Creative logs', 'Kill-rule tracking', 'Google Sheets reporting', 'YouTube Studio'],
     },
     {
       group: 'Content Creation & Video',
@@ -97,12 +97,20 @@ export const resumeData = {
 
   projects: [
     {
-      title: 'Eco-Man',
-      summary: 'Android business record book (v1.0.14) for reviewed receipts, sales, expenses, and statements, with private originals, portable backups, multilingual support (EN/FIL/BE), and explicit sharing. Kotlin, Jetpack Compose, Room, FastAPI, PostgreSQL.',
+      title: 'Paid Social Toolkit (uzzy.lol/tools)',
+      summary: 'Two live client-side prototypes for Meta Ads teams: a ROAS & Break-Even CPA Calculator (unit economics, kill-rule thresholds, CTR x CVR matrix) and an Ad Copy & Angle Remixer (6 frameworks, 125-char mobile fold preview, UTM builder, CSV log export).',
+    },
+    {
+      title: 'Kabsarap',
+      summary: 'Live single-product Chicken Kabsa ordering storefront and owner operations console with server-enforced Supabase order rules, Manila schedule slots, live tracking, and GCash QR checkout (kabsarap.vercel.app). HTML, CSS, JavaScript, Supabase, Vercel.',
+    },
+    {
+      title: 'Eco Gain (formerly Eco-Man)',
+      summary: 'Android (v1.0.27) and Next.js business bookkeeping assistant (eco-gain.online) with receipt scanning, double-entry sheets, BE/KR/PH country packs, encrypted backups, and 6 languages. Kotlin, Jetpack Compose, Room, Next.js, FastAPI, PostgreSQL.',
     },
     {
       title: 'Spinroot',
-      summary: 'Cozy Hi-Bit pixel farm above a dark underground delve, linked by a 3x3 Wishing Reel shrine that summons Mole, Bee, and Newt helpers. 148 passing headless tests and 100k-spin economy sims. Godot 4.6, GDScript, Aseprite.',
+      summary: 'Cozy 3D/2.5D farm above an underground delve in Godot 4.6 with custom GLSL world shaders, 12 3D crop species, Wishing Reel helper summons, 500+ automated checks, and 100k-spin economy sims. Godot 4.6, GDScript, Aseprite.',
     },
     {
       title: 'Rimegard',
@@ -110,11 +118,11 @@ export const resumeData = {
     },
     {
       title: 'The Last Moon',
-      summary: 'Philippine mythology survivors-like roguelite across five islands with four heroes, 19 Moon Shrine blessings, and a 3D lore preview. TypeScript, Canvas 2D, Three.js, Capacitor. Live on itch.io, Android, Desktop, and Web.',
+      summary: 'Philippine mythology survivors-like roguelite running on a custom WebGL2 HD-2D diorama renderer across six islands with four heroes and five boss rigs. TypeScript, Vite 8, WebGL2, Capacitor. Live on itch.io, Vercel, Android, and Desktop.',
     },
     {
-      title: 'Cozy Party (Web, Desktop & Steam)',
-      summary: 'Couch and online 3D party game (v1.2.0 live on Vercel and Electron EXE with 22 minigames and WebRTC rooms) plus a companion Unity 6 URP PC/Steam edition with 14-shell volumetric plush fur and active-ragdoll physics.',
+      title: 'Cozy Party',
+      summary: '1-to-8 player plush physics party game rebuilt in Godot 4.6 and Jolt for Steam: stitched Felt & Thread UI, six rigged 3D characters, three island boards, Gauntlet, and 22 minigames (44/44 bot and 66/66 Free Play sweeps passing).',
     },
     {
       title: 'Comtus AI',
@@ -122,11 +130,15 @@ export const resumeData = {
     },
     {
       title: 'Fitness Pace',
-      summary: 'Live on Google Play (com.fitpace.app). Fitness companion linking workout history, 90-day lifts charts, meal/barcode/label scanning, and adaptive PACE coaching. Expo, React Native, Fastify, PostgreSQL.',
+      summary: 'Live on Google Play (com.fitpace.app, v1.4.86). Fitness companion linking workout history, immutable food revisions with 15-min undo, barcode/photo meal scanning, encrypted backups, and adaptive PACE coaching. Expo, React Native, Fastify, PostgreSQL.',
     },
     {
       title: 'Needs vs. Wants',
-      summary: 'Live on Google Play (com.needsvswants.app, v2.0.56). Android spending trainer with v3 ledger UI, Spending Patterns tab, one-tap Need/Want seals, and an on-phone budget advisor. Kotlin, Jetpack Compose, Room, Supabase.',
+      summary: 'Live on Google Play (com.needsvswants.app, v2.0.57). Android spending trainer with v3 ledger UI, tactile tear-to-dismiss slips, Spending Patterns tab, and an on-phone budget advisor (636/636 unit tests). Kotlin, Jetpack Compose, Room, Supabase.',
+    },
+    {
+      title: 'Project Nero',
+      summary: 'Open-world cyberpunk MMORPG running on a native Unreal Engine 5.8 client across 10 streaming districts, SIGNAL BLEED HUD/audio, ride modes, and a server-authoritative Colyseus/Fastify backend. Unreal Engine 5.8, C++, TypeScript, PostgreSQL.',
     },
     {
       title: 'FoodToGo',
@@ -147,10 +159,6 @@ export const resumeData = {
     {
       title: 'Bookdesk',
       summary: 'Local-first bookkeeping desktop app with transaction ingestion, categorization, duplicate review, approval checks, and a durable audit trail. Tauri, Rust, React, SQLite, FastAPI.',
-    },
-    {
-      title: 'Project Nero',
-      summary: 'Isometric cyberpunk multiplayer RPG with a three.js world, server-authoritative combat, persistent quests, and original characters. TypeScript, React, Colyseus, PostgreSQL, Blender.',
     },
     {
       title: 'Jelly Rune Rush',

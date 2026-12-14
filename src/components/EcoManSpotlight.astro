@@ -1,14 +1,14 @@
 ---
-// Home page highlight: Eco-Man in its own app palette (record-book green, receipt orange).
+// Home page highlight: Eco Gain (formerly Eco-Man) in its own app palette (record-book green, receipt orange).
 const steps = [
-  { n: '01', title: 'Read', text: 'Scan a receipt or bank statement. Eco-Man turns it into a draft, not a saved record.' },
+  { n: '01', title: 'Read', text: 'Scan a receipt, invoice, or bank statement. Eco Gain turns it into a draft, not a saved record.' },
   { n: '02', title: 'Review', text: 'The owner checks dates, amounts, and categories. Nothing counts until someone saves it.' },
-  { n: '03', title: 'Keep', text: 'Originals stay private, backups restore, and sharing is its own explicit choice.' },
+  { n: '03', title: 'Keep', text: 'Originals stay private, backups restore with a passphrase, and double-entry sheets stay ready.' },
 ];
 const facts = [
-  { label: 'Platform', value: 'Android' },
-  { label: 'Languages', value: 'EN · FIL · BE' },
-  { label: 'Built with', value: 'Kotlin · Compose · FastAPI' },
+  { label: 'Platforms', value: 'Android · Web' },
+  { label: 'Languages', value: 'EN · FIL · NL · FR · DE · KO' },
+  { label: 'Built with', value: 'Kotlin · Next.js · FastAPI' },
 ];
 ---
 
@@ -20,16 +20,16 @@ const facts = [
     <div class="container relative py-16 md:py-24">
       <div class="flex flex-wrap items-baseline justify-between gap-3 border-b border-[#fdfaf2]/15 pb-4" data-reveal>
         <p class="font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-[#eaa977]">01 · Highlight</p>
-        <p class="font-mono text-[10px] uppercase tracking-[0.16em] text-[#fdfaf2]/55">Android app · v1.0.14 testing</p>
+        <p class="font-mono text-[10px] uppercase tracking-[0.16em] text-[#fdfaf2]/55">Android + Web · v1.0.27</p>
       </div>
 
       <div class="grid gap-14 pt-12 lg:grid-cols-12 lg:items-center lg:gap-10">
         <div class="lg:col-span-6" data-reveal>
           <div class="flex items-center gap-4">
-            <img src="/logos/eco-man.webp" alt="Eco-Man logo" width="64" height="64" class="app-logo h-16 w-16" />
+            <img src="/logos/eco-man.webp" alt="Eco Gain logo" width="64" height="64" class="app-logo h-16 w-16" />
             <div>
-              <p class="font-display text-3xl leading-none">Eco-Man</p>
-              <p class="mt-2 font-mono text-[10px] uppercase tracking-[0.16em] text-[#fdfaf2]/55">Business record book</p>
+              <p class="font-display text-3xl leading-none">Eco Gain</p>
+              <p class="mt-2 font-mono text-[10px] uppercase tracking-[0.16em] text-[#fdfaf2]/55">Formerly Eco-Man · Business record book</p>
             </div>
           </div>
 
@@ -37,7 +37,7 @@ const facts = [
             Scan the receipt. Check it. <em class="text-[#eaa977]">Then it counts.</em>
           </h2>
           <p class="mt-6 max-w-lg text-base leading-relaxed text-[#fdfaf2]/70 md:text-lg">
-            Small businesses keep their books in receipts, bank statements, and memory. Eco-Man gives them one calm record book that reads the paperwork and waits for the owner to confirm.
+            Small businesses keep their books in receipts, bank statements, and memory. Eco Gain gives them an Android app and web workspace that prepare double-entry sheets and wait for the owner to confirm.
           </p>
 
           <ol class="mt-10 border-t border-[#fdfaf2]/15">
@@ -50,16 +50,21 @@ const facts = [
             ))}
           </ol>
 
-          <a href="/work/eco-man" data-cursor="hover" data-cursor-label="View case" data-magnetic class="button-primary mt-10">
-            Read the case study <span aria-hidden="true">→</span>
-          </a>
+          <div class="mt-10 flex flex-wrap items-center gap-4">
+            <a href="/work/eco-man" data-cursor="hover" data-cursor-label="View case" data-magnetic class="button-primary">
+              Read the case study <span aria-hidden="true">→</span>
+            </a>
+            <a href="https://eco-gain.online" target="_blank" rel="noopener noreferrer" data-cursor="hover" class="link-line font-mono text-[11px] uppercase tracking-[0.14em] text-[#fdfaf2]/80 transition-colors hover:text-[#eaa977]">
+              Visit eco-gain.online ↗
+            </a>
+          </div>
         </div>
 
         <div class="lg:col-span-6" data-reveal="zoom" data-reveal-delay="120">
           <div class="eco-stage" id="eco-parallax-stage">
-            <img class="eco-phone eco-phone-left" src="/work/eco-man/books.webp" alt="Eco-Man Books screen listing dated expenses with amounts and a Needs Info flag" width="540" height="1128" loading="lazy" decoding="async" />
-            <img class="eco-phone eco-phone-right" src="/work/eco-man/sheets.webp" alt="Eco-Man Sheets screen showing transactions in rows with a missing payment date warning" width="540" height="1128" loading="lazy" decoding="async" />
-            <img class="eco-phone eco-phone-front" src="/work/eco-man/today.webp" alt="Eco-Man Today screen with recorded sales, expenses, and a Scan a receipt button" width="540" height="1128" loading="lazy" decoding="async" />
+            <img class="eco-phone eco-phone-left" src="/work/eco-man/books.webp" alt="Eco Gain Books screen listing dated expenses with amounts and Prepared for Review badges" width="540" height="1128" loading="lazy" decoding="async" />
+            <img class="eco-phone eco-phone-right" src="/work/eco-man/sheets.webp" alt="Eco Gain Sheets screen showing double-entry income statement rows and balances" width="540" height="1128" loading="lazy" decoding="async" />
+            <img class="eco-phone eco-phone-front" src="/work/eco-man/today.webp" alt="Eco Gain Today screen with recorded sales, expenses, Nomi mascot, and a Scan a receipt button" width="540" height="1128" loading="lazy" decoding="async" />
             <img class="eco-mascot" src="/work/eco-man/mascot.webp" alt="" width="634" height="640" loading="lazy" decoding="async" />
           </div>
           <dl class="mx-auto mt-8 grid max-w-[560px] grid-cols-3 gap-4 border-t border-[#fdfaf2]/15 pt-5 font-mono text-[10px] uppercase tracking-[0.14em]">

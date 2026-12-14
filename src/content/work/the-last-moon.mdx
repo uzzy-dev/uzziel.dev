@@ -2,8 +2,8 @@
 title: "The Last Moon"
 role: "Solo developer · designer"
 year: 2026
-stack: ["TypeScript", "Vite", "Canvas 2D", "Three.js", "Capacitor"]
-summary: "Philippine folklore survivors-like roguelite across five haunted islands, shipped on itch.io and Android with an accompanying 3D lore preview."
+stack: ["TypeScript", "Vite 8", "WebGL2", "Canvas 2D", "Three.js", "Capacitor"]
+summary: "Philippine folklore survivors-like roguelite across six haunted islands, rendered in a custom WebGL2 HD-2D diorama engine on Web, Desktop, and Android."
 cover: "/covers/the-last-moon.webp"
 liveUrl: "https://uzzydev.itch.io/the-last-moon"
 status: "live"
@@ -11,7 +11,7 @@ order: -36
 featured: true
 ---
 
-Bakunawa swallowed six of the seven moons. As Wren - joined in Deluxe runs by Lola Iska, Kidlat, and Mayari - you survive each midnight wave through bamboo villages, haunted balete forests, drowned shrines, volcanic shores, and mangrove mazes until every moon returns to the sky.
+Bakunawa swallowed six of the seven moons. As Wren - joined in Deluxe runs by Lola Iska, Kidlat, and Mayari - you survive each midnight wave through bamboo villages, haunted balete forests, drowned shrines, volcanic shores, mangrove mazes, and Coil until every moon returns to the sky.
 
 <figure class="case-figure">
   <video
@@ -27,11 +27,16 @@ Bakunawa swallowed six of the seven moons. As Wren - joined in Deluxe runs by Lo
   <figcaption>The Last Moon 3D Lore Preview - 60-second Three.js + GSAP motion piece built from non-sprite artwork, bathymetry maps, and custom eclipse shaders.</figcaption>
 </figure>
 
-The Last Moon runs as a fast portrait or landscape survivors-like session built for both thumb drag on phones and keyboard or gamepad on desktop. Auto-firing folklore weapons fill the screen while players weave around creatures, dash out of danger with an invulnerability frame, and gather moon dust to draft upgrades or union evolutions.
+The Last Moon pairs a custom **WebGL2 HD-2D 2.5D diorama renderer** (`src/hd2d.ts` + `src/post.ts`, with automatic Canvas 2D fallback) at a fixed 60 Hz simulation step. Auto-firing folklore weapons fill the screen while players weave around creatures, dash out of danger with an invulnerability frame, and gather moon dust to draft upgrades or union evolutions.
 
-## Five islands and four playable heroes
+<figure class="case-figure case-wide">
+  <img src="/work/project-screenshots/the-last-moon/hd2d-mayari.webp" alt="Mayari standing at night in the WebGL2 HD-2D diorama renderer amidst glowing stilt huts, lantern circles, eclipse clock, and radar minimap." />
+  <figcaption>December 2026 WebGL2 HD-2D diorama renderer with Mayari sprite overhaul, projected eclipse clock, and lantern lighting.</figcaption>
+</figure>
 
-Each island brings its own creature mix, terrain feel, hazards, and three-phase boss encounter. Defeating a boss requires breaking its guard and stealing three trophies under pressure: golden hairs from the Tikbalang King in Bamboo Village, salted legs beneath the Manananggal Mother in Haunted Forest, three bells against the Queen of the Sirena in Drowned Shrine, Ember Shore's Smoking Kapre, and Mangrove Maze's Bungisngis, plus the hidden Biringan night that unlocks the unique Kubing instrument.
+## Six islands, five boss rigs, and four playable heroes
+
+Each island brings its own creature mix, terrain hazards, and multi-phase boss encounter: Tikbalang King in Bamboo Village, Manananggal Mother in Haunted Forest, Queen of the Sirena in Drowned Shrine, Ember Shore's Smoking Kapre, Mangrove Maze's Bungisngis, and Island 6 (Coil) in the Deluxe edition.
 
 <figure class="case-figure">
   <img src="/work/project-screenshots/the-last-moon/title-story-map.webp" alt="Three phone screens from The Last Moon: title screen with Bakunawa coiled around a full moon, Lola Iska's fireside story intro, and the archipelago map." />
@@ -57,6 +62,6 @@ Across runs, players earn moon shards to spend at the Moon Shrine across 19 perm
 
 ## Shipped editions and audio-visual pass
 
-I wrote the engine in TypeScript on HTML5 Canvas 2D with zero runtime dependencies in the core loop, layered with an original adaptive score synthesized from kulintang, agung, kudyapi, and drums that swells as waves tighten. Recent passes added terrain footstep sounds, destructible jars and sacks, wet shore ripples, weapon gesture sprites, achieve-gated unlocks, and the 3D Lore Preview motion film.
+I built the engine in TypeScript + Vite 8 with Capacitor 8 Android packaging, layered with an original adaptive score synthesized from kulintang, agung, kudyapi, and drums that swells as waves tighten. Recent passes added full sprite animations across all four heroes and five boss rigs, terrain footsteps, wet shore ripples, and wayfinding radar.
 
-The Free edition runs directly in the browser and on Android (Islands 1 and 2). The full Deluxe edition - unlocking Islands 3 through 5, all four heroes, and Moon Shrine depth - is live on [itch.io](https://uzzydev.itch.io/the-last-moon) for Windows, macOS, Linux, Android, and Web, with a live browser build at [the-last-moon-omega.vercel.app](https://the-last-moon-omega.vercel.app).
+The Free edition runs directly in the browser and on Android (Islands 1 and 2). The full Deluxe edition - unlocking all six islands, all four heroes, and Moon Shrine depth - is live on [itch.io](https://uzzydev.itch.io/the-last-moon) for Windows, macOS, Linux, Android, and Web, plus the live Vercel PWA at [the-last-moon-omega.vercel.app](https://the-last-moon-omega.vercel.app).

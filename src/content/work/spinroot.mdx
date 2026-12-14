@@ -1,9 +1,9 @@
 ---
 title: "Spinroot"
-role: "Solo developer · pixel artist"
+role: "Solo developer · 3D & systems"
 year: 2026
-stack: ["Godot 4.6", "GDScript", "Aseprite", "Pixel Art"]
-summary: "A cozy Hi-Bit pixel farm above a dark underground delve, linked by a 3x3 Wishing Reel shrine that summons Mole, Bee, and Newt helpers."
+stack: ["Godot 4.6", "GDScript", "Aseprite", "GLSL Shaders"]
+summary: "A cozy 3D/2.5D farm above a dark underground delve in Godot 4.6, linked by a 3x3 Wishing Reel shrine that summons Mole, Bee, and Newt helpers."
 cover: "/covers/spinroot.webp"
 logo: "/logos/spinroot.webp"
 status: "in-progress"
@@ -11,31 +11,34 @@ order: -39
 featured: true
 ---
 
-Spinroot pairs a quiet morning farm with a torchlit underground cave, joined by one shared mechanic: the Wishing Reel. Every dawn you turn a 3x3 folklore shrine with clover tokens to summon helper critters, seasonal seed packets, and the day's weather. Bad luck costs time or a weed-clearing chore, never progress, and real money never touches the shrine.
+Spinroot pairs a quiet sunlit homestead with a torchlit underground cave, joined by one shared mechanic: the Wishing Reel. Every dawn you turn a 3x3 folklore shrine with clover tokens to summon helper critters, seasonal seed packets, and the day's weather. Bad luck costs time or a weed-clearing chore, never progress, and real money never touches the shrine.
 
 <figure class="case-figure case-wide">
-  <img src="/work/project-screenshots/spinroot/capsule.webp" alt="Spinroot key art showing the sunny surface farm, Wishing Reel shrine, Mole, Bee, and Newt helpers above an underground mineshaft and root boss." />
-  <figcaption>Surface farm above, torchlit mineshaft and Rootmaw cavern below.</figcaption>
+  <img src="/work/project-screenshots/spinroot/homestead-3d.webp" alt="Spinroot HD 3D homestead showing the cottage, seed stall, shipping bin, tabby cat companion, and young-adult farmer rig." />
+  <figcaption>December 2026 HD 3D homestead slice: vertex-painted farmer rig, companion cat, cottage, and seed stall.</figcaption>
 </figure>
 
-## Bending the odds instead of chasing randomness
+## From flat pixels to a custom-shaded 3D world
 
-The Wishing Reel runs an 8-line paytable (three rows, three columns, two diagonals) across eight symbols: Mole, Bee, Newt, Seed, Sun, Rain, wild Clover, and Weeds. An odds panel displays every symbol's current weight openly. Feeding helpers raises tomorrow's Luck, charms bias individual symbols, Hold locks a column for a spin, and a dry-spin pity rule guarantees a helpful line after four blank turns.
-
-Spins resolve from the day's seed and spin counter so reloading cannot spoof outcomes. I wrote two headless simulation suites (`sim_reel.gd` over 100,000 spins and `sim_season.gd` over full 56-day years) to verify that the shrine adds flavor and strategy without overshadowing actual farming income.
+After prototyping in pure 2D and 2.5D, the game pivoted into an orthographic HD 3D world (`farm3d/farm_3d_slice.tscn`) running on Godot 4.6 GL Compatibility with custom GLSL surface shaders (`ground_hd`, `water_hd`, `reflect_hd`, `cottage_hd`, `cave_hd`). All 12 Spring and Summer crops have stage-specific 3D growth models, paired with pond reflections, animated critters, and explored-vs-unexplored fog lighting underground.
 
 <figure class="case-figure case-wide">
-  <img src="/work/project-screenshots/spinroot/shrine-stages.webp" alt="Four restoration tiers of the Spinroot Wishing Reel pixel shrine, progressing from moss-covered stone to gold-trimmed temple with lanterns and clover banners." />
-  <figcaption>Shrine restoration stages I through III, each raising the farm's permanent Luck floor.</figcaption>
+  <img src="/work/project-screenshots/spinroot/crops-3d.webp" alt="All 12 Spring and Summer 3D crop models planted across wet tilled garden beds in Spinroot." />
+  <figcaption>Species-specific 3D young and ripe crop models across Spring and Summer beds.</figcaption>
 </figure>
-
-## Helpers, two seasons, and strict pixel discipline
-
-Each summoned critter carries a surface job and a dungeon role: Moles clear weeds for compost and tank underground grubs, Bees pollinate crops for gold-quality harvests and sting at range, and Newts water dry soil and heal the hero in combat. Three matching helpers merge into a stronger tier, or train up in the Den.
 
 <figure class="case-figure case-wide">
-  <img src="/work/project-screenshots/spinroot/reel-and-farmhouse.webp" alt="Spinroot pixel farmhouse reference beside the 8 Wishing Reel symbol sprites: Mole, Bee, Newt, Seed bag, Sun, Rain cloud, Clover, and Thistle weeds." />
-  <figcaption>Farmhouse style anchor and the eight animated Wishing Reel symbols.</figcaption>
+  <img src="/work/project-screenshots/spinroot/cottage-3d.webp" alt="Furnished 3D cottage interior with hearth fire, patterned rug, weather forecast TV, wardrobe, and inventory HUD." />
+  <figcaption>Shader-painted cottage interior where the window sun and forecast TV respond to live weather and time of day.</figcaption>
 </figure>
 
-Built in Godot 4.6 (GL Compatibility) at 640x360 integer-scaled resolution with typed GDScript, every gameplay state lives in plain `RefCounted` objects owned by one `World` model while nodes only render. The vertical slice passes 148 headless automated tests plus live window checks for 144Hz camera pacing, banded night lighting, and zero sub-pixel shimmer.
+## Bending the odds and proving the economy
+
+The Wishing Reel runs an 8-line paytable across Mole, Bee, Newt, Seed, Sun, Rain, wild Clover, and Weeds, with an open odds panel, column Hold, Luck charms, and a 4-spin dry-streak pity guarantee. Underground, Moles tank, Bees sting at range, and Newts heal the party against Rootmaw and cave swarms.
+
+<figure class="case-figure case-wide">
+  <img src="/work/project-screenshots/spinroot/lair-3d.webp" alt="Rootmaw underground boss encounter inside a glowing blue cavern lit by runic floor circles and bioluminescent crystals." />
+  <figcaption>Rootmaw boss lair with rune-ring floor shaders and one-block cave rock rebuilds.</figcaption>
+</figure>
+
+Two headless simulation suites (`sim_reel.gd` over 100,000 spins and `sim_season.gd` over 56-day years) keep the Reel under 5.1% of seasonal income alongside 500+ passing headless and windowed checks across both the active 3D build and the companion Aseprite 2.5D art mode.

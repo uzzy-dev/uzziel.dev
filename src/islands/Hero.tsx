@@ -187,12 +187,12 @@ export default function Hero({ projectCount }: HeroProps) {
               initial={reduced ? false : { opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.65, delay: 0.3, ease: EASE }}
-              data-cursor-label="Explore Eco-Man"
+              data-cursor-label="Explore Eco Gain"
             >
               <span className="hero-app-screen">
                 <img
                   src="/work/eco-man/today.webp"
-                  alt="Eco-Man, an Android record book, showing this month’s sales, expenses, and a Scan a receipt button"
+                  alt="Eco Gain, an Android business record book, showing recorded sales, expenses, Nomi mascot, and a Scan a receipt button"
                   width="540"
                   height="1128"
                   className="block w-full"
